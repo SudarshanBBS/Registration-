@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>alumni.in — Welcome</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400" rel="stylesheet" />
+  <style>
+    /* Reset & basics */
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0; padding: 0;
+      height: 100%;
+      background: #0D0D0D;
+      color: #ddd;
+      font-family: 'Montserrat', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    /* Refined neon text */
+    .neon {
+      color: #00bfae;
+      text-shadow:
+        0 0 6px #00bfae,
+        0 0 12px #0aa3a9;
+    }
+    .neon-pink {
+      color: #9c7289;
+      text-shadow:
+        0 0 4px #925f75,
+        0 0 8px #664a59;
+    }
+    .neon-blue {
+      color: #317ebd;
+      text-shadow:
+        0 0 6px #317ebd,
+        0 0 12px #144c6e;
+    }
+    /* Gentle pulse emoji effect */
+    .emoji {
+      font-size: 2.5rem;
+      animation: gentle-pulse 3s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 6px #017075);
+      display: inline-block;
+      vertical-align: middle;
+    }
+    @keyframes gentle-pulse {
+      0%,100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px #0a7d8c);
+      }
+      50% {
+        opacity: 0.75;
+        filter: drop-shadow(0 0 4px #017075);
+      }
+    }
+    /* Welcome Splash */
+    #welcomeSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: linear-gradient(135deg, #171922 0%, #0b0f15 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.75s ease-out;
+    }
+    #welcomeSplash.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .welcome-text {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      margin-bottom: 1.8rem;
+      color: #00bfae;
+      text-shadow:
+        0 0 6px #00bfae,
+        0 0 12px #0aa3a9;
+    }
+    .enter-btn {
+      padding: 1rem 3rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #008d94 0%, #005f63 100%);
+      color: #cfecee;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 0 0 10px #0aa3a9, 0 0 18px #007780;
+      transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .enter-btn:hover {
+      background: linear-gradient(90deg, #00cec9 0%, #007d7d 100%);
+      box-shadow: 0 0 18px #00cec9, 0 0 25px #009c9d;
+      color: #e0f4f4;
+      transform: scale(1.04);
+    }
+    .enter-btn .emoji {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 0 8px #00cec9);
+    }
+    /* Main website container hidden initially */
+    #mainContent {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease-in;
+      max-width: 900px;
+      margin: 3rem auto 3rem;
+      padding: 0 1rem;
+      text-align: center;
+    }
+    #mainContent.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(30, 30, 56, 0.8);
+      border-radius: 0 0 20px 20px;
+      padding: 1rem 2rem;
+      box-shadow: 0 0 18px #00bfae6b;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 2rem;
+      letter-spacing: 0.12em;
+      color: #00bfae;
+      text-shadow: 0 0 8px #00bfae7d;
+    }
+    nav a {
+      color: #317ebd;
+      font-weight: 600;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+      text-shadow: 0 0 4px #317ebd88;
+    }
+    nav a:hover {
+      color: #9c7289;
+      text-shadow: 0 0 12px #9c7289cc;
+    }
+    /* Hero Section */
+    .hero {
+      background: rgba(24, 24, 48, 0.9);
+      margin-top: 2rem;
+      border-radius: 30px;
+      padding: 2.5rem 2rem 1.5rem;
+      box-shadow: 0 0 30px #008d9466;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h2 {
+      color: #00bfae;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px #00bfae7d;
+      letter-spacing: .1em;
+    }
+    .hero p {
+      color: #ccc;
+      font-size: 1.15rem;
+      margin-bottom: 1.8rem;
+      line-height: 1.5;
+    }
+    /* Form Container */
+    .form-container {
+      background: rgba(8,12,20,0.92);
+      border: 2px solid #955f75;
+      box-shadow: 0 0 10px #955f7544;
+      border-radius: 22px;
+      max-width: 380px;
+      margin: 1.5rem auto 2rem;
+      padding: 2rem 2rem 2.2rem;
+      color: #ececec;
+      animation: popIn 1.2s ease forwards;
+    }
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    label {
+      font-weight: 700;
+      color: #9c7289;
+      margin-top: 1.3rem;
+      display: block;
+      letter-spacing: 0.03em;
+      text-shadow: 0 0 6px #925f7577;
+    }
+    input, select {
+      margin-top: 0.5rem;
+      width: 96%;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      background: #1c1f32;
+      color: #f0f0f0;
+      border: 1.7px solid #317ebdaa;
+      border-radius: 10px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #9c7289;
+      box-shadow: 0 0 8px #9c7289aa;
+      outline: none;
+      background: #2a2c45;
+    }
+    button[type="submit"] {
+      background: linear-gradient(90deg, #9c7289 0%, #317ebd 100%);
+      border: none;
+      border-radius: 50px;
+      color: #1a1a1a;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-top: 1.6rem;
+      padding: 0.9rem 2.3rem;
+      cursor: pointer;
+      box-shadow: 0 0 14px #317ebd88;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+      width: 100%;
+      letter-spacing: 0.08em;
+    }
+    button[type="submit"]:hover {
+      background: linear-gradient(90deg, #317ebd 0%, #9c7289 100%);
+      color: #ddd;
+      transform: scale(1.03);
+      box-shadow: 0 0 25px #9c7289bb;
+    }
+    /* AI Info section */
+    .ai-info {
+      max-width: 720px;
+      margin: 2rem auto 4rem;
+      padding: 2.5rem;
+      border-radius: 26px;
+      background: linear-gradient(120deg, #317ebdcc 20%, #9c7289cc 100%);
+      box-shadow: 0 0 16px #317ebdcc;
+      color: #ddd;
+      font-size: 1.25rem;
+      text-align: left;
+      line-height: 1.5;
+      position: relative;
+    }
+    .ai-info h3 {
+      font-size: 1.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: #ccc;
+      text-shadow: 0 0 10px #ccc88b;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .ai-info .emoji {
+      font-size: 2.4rem;
+      filter: drop-shadow(0 0 10px #9c7289);
+    }
+    /* Floating emojis background */
+    #floatingEmojis {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .floating-emoji {
+      position: absolute;
+      font-size: 2rem;
+      color: #317ebdbb;
+      filter:
+        drop-shadow(0 0 6px #144c6e);
+      animation: floatEmoji 14s linear infinite;
+      user-select: none;
+      opacity: 0.22;
+    }
+    @keyframes floatEmoji {
+      0% {
+        transform: translateY(110vh) scale(1);
+      }
+      100% {
+        transform: translateY(-20vh) scale(1.2);
+      }
+    }
+    /* Media queries */
+    @media(max-width: 600px) {
+      .hero, .form-container, .ai-info {
+        max-width: 90vw;
+        padding: 1.6rem 1rem 1.4rem;
+      }
+      header {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem 1.4rem;
+      }
+      nav a {
+        margin-left: 1rem;
+        font-size: 1rem;
+      }
+      .welcome-text {
+        font-size: 2.4rem;
+        margin-bottom: 1rem;
+      }
+      .emoji {
+        font-size: 2.3rem;
+      }
+      .enter-btn {
+        font-size: 1.3rem;
+        padding: 0.8rem 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Background Emojis -->
+  <div id="floatingEmojis"></div>
+  <!-- Welcome Splash -->
+  <div id="welcomeSplash">
+    <div class="welcome-text neon">
+      <span class="emoji">🤖</span><br />
+      ALUMNI.IN
+      <br /><span class="neon-pink">Welcome</span>
+    </div>
+    <button class="enter-btn" id="enterButton">
+      ENTER <span class="emoji">🚀</span>
+    </button>
+  </div>
+  <!-- Main Content - initially hidden -->
+  <div id="mainContent" aria-hidden="true">
+    <header>
+      <div class="logo neon">alumni.in <span class="emoji">🤖</span></div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#register">Join Us</a>
+        <a href="#ai">About AI</a>
+      </nav>
+    </header>
+    <section class="hero" id="register">
+      <h2 class="neon">👋 Welcome to Alumni AI!</h2>
+      <p>Get ready to <strong>learn coding</strong> or join our 🤝 alumni community. Become a part of India’s fastest-growing AI learning platform.</p>
+      <div class="form-container">
+        <form id="alumniForm">
+          <label for="name">Name <span class="emoji">📝</span></label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required autocomplete="name" />
+          <label for="email">Email <span class="emoji">📧</span></label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+          <label for="purpose">I want to</label>
+          <select id="purpose" name="purpose" required>
+            <option value="Learn Coding">1. Learn Coding</option>
+            <option value="Become Member">2. Become Member</option>
+            <option value="Make a Website">3. Make a Website</option>
+            <option value="Get Certified as Coder">4. Get Certified as Coder</option>
+            <option value="Start Own Business with Us">5. Start Your Own Business with Us</option>
+            <option value="Know Freelancing">6. Know Freelancing</option>
+            <option value="Send Us Your Ideas">7. Send Us Your Ideas</option>
+          </select>
+          <button type="submit">Register &rarr; <span class="emoji">🚀</span></button>
+        </form>
+      </div>
+    </section>
+    <section class="ai-info" id="ai">
+      <h3><span class="emoji">🧠</span> About Alumni AI</h3>
+      <p>Alumni AI brings artificial intelligence to everyone! From interactive coding sessions 💻 to smart alumni networks 🌐, our platform is built for those who dream big and code smart.</p>
+      <p>Experience real-world projects, machine learning tutorials, expert webinars, and exclusive alumni mentorship programs. Let’s code the future together 🚀!</p>
+    </section>
+  </div>
+  <script>
+    // Floating emojis setup
+    const emojis = ["🤖", "✨", "🌟", "🚀", "💻", "🎉", "🧠", "🔮", "🌐"];
+    const floatingContainer = document.getElementById("floatingEmojis");
+    function createFloatingEmoji() {
+      const emojiEl = document.createElement("div");
+      emojiEl.className = "floating-emoji";
+      emojiEl.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emojiEl.style.left = Math.random() * 100 + "vw";
+      emojiEl.style.animationDuration = 10 + Math.random() * 8 + "s";
+      emojiEl.style.fontSize = (1.8 + Math.random() * 1.4) + "rem";
+      floatingContainer.appendChild(emojiEl);
+      setTimeout(() => floatingContainer.removeChild(emojiEl), 18000);
+    }
+    setInterval(createFloatingEmoji, 2000);
+    // Enter button functionality
+    const welcomeSplash = document.getElementById("welcomeSplash");
+    const mainContent = document.getElementById("mainContent");
+    const enterBtn = document.getElementById("enterButton");
+    enterBtn.addEventListener("click", () => {
+      welcomeSplash.classList.add("hide");
+      setTimeout(() => {
+        mainContent.classList.add("visible");
+        mainContent.setAttribute("aria-hidden", "false");
+      }, 750);
+    });
+    // Form submission to WhatsApp
+    const form = document.getElementById("alumniForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = encodeURIComponent(form.name.value.trim());
+      const email = encodeURIComponent(form.email.value.trim());
+      const purpose = encodeURIComponent(form.purpose.value);
+      const whatsappNumber = "919156198029"; // WhatsApp number
+      const message = `*New Alumni.in Registration*%0A*Name:* ${name}%0A*Email:* ${email}%0A*Purpose:* ${purpose}`;
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+      // Open WhatsApp chat in new tab/window
+      window.open(whatsappUrl, "_blank");
+    });
+  </script>
+</body>
+</html>
